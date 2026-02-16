@@ -1,0 +1,21 @@
+﻿@page "/products"
+@inject HttpClient Http
+
+<h3>Products</h3>
+
+<button @onclick="LoadProducts">Load Products</button>
+
+<ul>
+    @foreach (var p in products)
+    {
+        <li>@p.Id - @p.Name - @p.Price - @p.Stock</li>
+    }
+</ul>
+
+@code {
+    private List<InventoryManagementApp.Shared.DTOs.ProductDto> products = new List<InventoryManagementApp.Shared.DTOs.ProductDto>();
+    private async Task LoadProducts()
+    {
+        products = await Http.GetFromJsonAsync<List<InventoryManagementApp.Shared.DTOs.ProductDto>>("api/products");
+    }
+}
